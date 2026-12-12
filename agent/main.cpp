@@ -1,6 +1,7 @@
 
 #include "metric_snapshot_collector.hpp"
 #include "json_serializer.hpp"
+#include "http_client.hpp"
 
 #include <chrono>
 #include <iostream>
@@ -9,20 +10,22 @@
 int main()
 {
     MetricSnapshotCollector collector;
+    HttpClient http_client;
+
+    const std::string backend_url =
+        "http://127.0.0.1:8000/api/v1/metrics";
 
     while (true)
     {
-        // Collect all system metrics into one snapshot.
         const MetricSnapshot snapshot = collector.collect();
 
-        // Convert the snapshot into JSON.
         const nlohmann::json json =
             JsonSerializer::serialize(snapshot);
 
-        // Display the JSON output.
         std::cout << json.dump(4) << "\n\n";
 
-        // Collect metrics every second.
+        http_client.post_json(backend_url, json);
+
         std::this_thread::sleep_for(
             std::chrono::seconds(1)
         );
