@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI, HTTPException
 
-from app.models import MetricSnapshot
+from backend.app.models import MetricSnapshot
 
 app = FastAPI(
     title="PULSE API",
