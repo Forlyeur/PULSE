@@ -43,6 +43,41 @@ bool test_invalid_idle_delta()
     return !result.has_value();
 }
 
+bool test_network_speed()
+{
+    const auto result = calculate_network_speed(
+        1000000, 2000000,
+        500000, 1000000,
+        1.0
+    );
+
+    return result.has_value() &&
+           std::abs(result->download_mbps - 8.0) < 0.001 &&
+           std::abs(result->upload_mbps - 4.0) < 0.001;
+}
+
+bool test_network_speed_zero_elapsed()
+{
+    const auto result = calculate_network_speed(
+        1000, 2000,
+        1000, 2000,
+        0.0
+    );
+
+    return !result.has_value();
+}
+
+bool test_network_counter_reset()
+{
+    const auto result = calculate_network_speed(
+        2000, 1000,
+        1000, 2000,
+        1.0
+    );
+
+    return !result.has_value();
+}
+
 int main()
 {
     int passed = 0;
@@ -67,6 +102,10 @@ int main()
     run_test("CPU usage is 100%", test_cpu_usage_100_percent());
     run_test("Zero total delta", test_zero_total_delta());
     run_test("Invalid idle delta", test_invalid_idle_delta());
+
+    run_test("Network speed calculation", test_network_speed());
+    run_test("Network speed zero elapsed", test_network_speed_zero_elapsed());
+    run_test("Network counter reset", test_network_counter_reset());
 
     std::cout << "\nResults: "
               << passed << " passed, "

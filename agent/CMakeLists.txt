@@ -13,12 +13,16 @@ add_executable(pulse-agent
 
     collectors/cpu_collector_factory.cpp
     collectors/memory_collector_factory.cpp
+    collectors/disk_collector_factory.cpp
+    collectors/network_collector_factory.cpp
 )
 
 if(WIN32)
     target_sources(pulse-agent PRIVATE
         platform/windows/windows_cpu_collector.cpp
         platform/windows/windows_memory_collector.cpp
+        platform/windows/windows_disk_collector.cpp
+        platform/windows/windows_network_collector.cpp
     )
 endif()
 
