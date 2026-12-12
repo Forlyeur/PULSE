@@ -1,0 +1,25 @@
+
+name: PULSE CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -S agent -B build -A x64
+
+      - name: Build PULSE
+        run: cmake --build build --config Release
+
+      - name: Run automated tests
+        run: ctest --test-dir build -C Release --output-on-failure
