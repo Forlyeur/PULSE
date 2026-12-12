@@ -3,7 +3,8 @@
 #include "memory_collector_factory.hpp"
 #include "disk_collector_factory.hpp"
 #include "network_collector_factory.hpp"
-
+#include "process_collector_factory.hpp"
+#include <algorithm>
 #include <chrono>
 #include <iomanip>
 #include <iostream>
@@ -11,6 +12,7 @@
 
 int main()
 {
+    auto process_collector = create_process_collector();
     auto cpu_collector = create_cpu_collector();
     auto memory_collector = create_memory_collector();
     auto disk_collector = create_disk_collector();
@@ -18,6 +20,7 @@ int main()
 
     while (true)
     {
+        const auto process_metrics = process_collector->collect();
         const auto cpu_usage = cpu_collector->collect_usage();
         const auto memory_metrics = memory_collector->collect();
         const auto disk_metrics = disk_collector->collect();
@@ -92,8 +95,6 @@ int main()
         }
 
         // Network
-        
-        // Network
         std::cout << "\nNETWORK INTERFACES\n";
 
         if (network_metrics.has_value())
@@ -121,6 +122,48 @@ int main()
             std::cout << "Network: Unavailable\n";
         }
 
+        // Processes
+        std::cout << "\nPROCESSES BY MEMORY\n";
+
+        // Processes
+std::cout << "\nTOP 10 PROCESSES BY MEMORY\n";
+
+if (process_metrics.has_value())
+{
+    auto sorted_processes = *process_metrics;
+
+    std::sort(
+        sorted_processes.begin(),
+        sorted_processes.end(),
+        [](const ProcessMetrics& a, const ProcessMetrics& b)
+        {
+            return a.memory_bytes > b.memory_bytes;
+        }
+    );
+
+    const std::size_t limit =
+        std::min(sorted_processes.size(), std::size_t{10});
+
+    for (std::size_t i = 0; i < limit; ++i)
+    {
+        const auto& process = sorted_processes[i];
+
+        const double memory_mb =
+            static_cast<double>(process.memory_bytes) /
+            (1024.0 * 1024.0);
+
+        std::cout << i + 1 << ". "
+                  << process.process_name
+                  << " (PID: " << process.process_id << ")"
+                  << " - " << std::fixed << std::setprecision(2)
+                  << memory_mb << " MB"
+                  << " | CPU: " << process.cpu_usage_percent << "%\n";
+    }
+}
+else
+{
+    std::cout << "Processes: Unavailable\n";
+}
     }
 
     return 0;

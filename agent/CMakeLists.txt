@@ -15,6 +15,8 @@ add_executable(pulse-agent
     collectors/memory_collector_factory.cpp
     collectors/disk_collector_factory.cpp
     collectors/network_collector_factory.cpp
+    collectors/process_collector_factory.cpp
+    collectors/metric_snapshot_collector.cpp
 )
 
 if(WIN32)
@@ -23,6 +25,7 @@ if(WIN32)
         platform/windows/windows_memory_collector.cpp
         platform/windows/windows_disk_collector.cpp
         platform/windows/windows_network_collector.cpp
+        platform/windows/windows_process_collector.cpp
     )
 endif()
 
