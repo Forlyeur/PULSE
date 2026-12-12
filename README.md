@@ -26,8 +26,7 @@ PULSE uses a distributed architecture:
 - **Docker:** Deployment and containerization
 
 ## Project Status
-
-<escape>🚧</escape> Currently in development.
+ Currently in development.
 
 ## Goals
 
