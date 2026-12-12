@@ -1,0 +1,20 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# C++ build files
+build/
+cmake-build-*/
+
+# IDE and OS files
+.vscode/
+.DS_Store
+Thumbs.db
